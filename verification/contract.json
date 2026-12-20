@@ -1,0 +1,8 @@
+{
+  "scope": "WASM 自定义调试段读取器，识别自定义段（ID=0）的 .debug_* 名称前缀并校验负载不越界。",
+  "domain": "段 ID、名称长度、前缀与负载截断组合共 32 组调试段读取校验。",
+  "mutant": [
+    "    if name_len <= 0 || 2 + name_len > sec.len {",
+    "    if name_len < 0 || 2 + name_len > sec.len {"
+  ]
+}
