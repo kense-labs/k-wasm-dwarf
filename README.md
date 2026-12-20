@@ -1,6 +1,6 @@
 # k-wasm-dwarf
 
-K1057 · 调试段读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1057 · 调试段读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 WASM 自定义调试段读取器，识别自定义段（ID=0）的 .debug_* 名称前缀并校验负载不越界。
 
@@ -11,7 +11,7 @@ WASM 自定义调试段读取器，识别自定义段（ID=0）的 .debug_* 名�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import wasm_dwarf;`：
 
 ```sh
-k add kense-labs/k-wasm-dwarf --version "^0.1.0"
+k add kense-labs/k-wasm-dwarf --version "^0.1.1"
 k lock
 k audit
 ```

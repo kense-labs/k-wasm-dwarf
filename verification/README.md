@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `59490f41c73fa33d96cca7bc5430d2361ea9e39c`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a1ec932213a825556f85ac911b79d3d179e0afda`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为WASM 自定义调试段读取器，识别自定义段（ID=0）的 .debug_* 名称前缀并校验负载不越界。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 2 个，为假的有 14 个。
 - 输入边界为段 ID、名称长度、前缀与负载截断组合共 32 组调试段读取校验。
-- 契约文件 SHA-256 为 `cd019565330ee2441942f5ff8054957474827961f9e07dda76605e95ec80eb03`。
+- 契约文件 SHA-256 为 `d66ad1b2108ed0838160074f4496525bc5db41169b4de113eb6581afe772be2e`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::is_debug_prefix(sec[2..2 + name_len]) {` 改为 `    if false {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !wasm_dwarf_core::is_debug_prefix(sec[2..2 + name_len]) {` 改为 `    if false {` 后，第 1 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
