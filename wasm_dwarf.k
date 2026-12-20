@@ -1,7 +1,7 @@
 namespace wasm_dwarf;
 
 import std;
-import .internal.core;
+import .internal.wasm_dwarf_core;
 
 struct DebugSection {
     ok:          bool = false,
@@ -26,7 +26,7 @@ fn read_debug(sec: const u8[:]) -> DebugSection {
     if name_len <= 0 || 2 + name_len > sec.len {
         return DebugSection { ok: false, rc: 2, .. };
     }
-    if !core::is_debug_prefix(sec[2..2 + name_len]) {
+    if !wasm_dwarf_core::is_debug_prefix(sec[2..2 + name_len]) {
         return DebugSection { ok: false, rc: 3, .. };
     }
     return DebugSection { ok: true, rc: 0, name_len: name_len, payload_len: sec.len - 2 - name_len };
